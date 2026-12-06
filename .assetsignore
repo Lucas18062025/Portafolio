@@ -18,6 +18,7 @@ worker.js
 .github/**
 deploy.ps1
 AGENTS.md
+DESIGN.md
 SECURITY.md
 TEST_PLAN.md
 TOOLS.md
