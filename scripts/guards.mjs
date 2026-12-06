@@ -100,12 +100,12 @@ if (assetsignore === null) {
     ok('T3 ', '.assetsignore ignora worker.js');
   }
 
-  const docs = ['AGENTS.md', 'SECURITY.md', 'TEST_PLAN.md', 'TOOLS.md'];
+  const docs = ['AGENTS.md', 'DESIGN.md', 'SECURITY.md', 'TEST_PLAN.md', 'TOOLS.md'];
   const missingDocs = docs.filter((d) => !hasExact(d));
   if (missingDocs.length) {
     bad('T3b', `faltan en .assetsignore: ${missingDocs.join(', ')}. Los docs internos quedarian descargables.`);
   } else {
-    ok('T3b', '.assetsignore ignora los 4 docs internos');
+    ok('T3b', '.assetsignore ignora los 5 docs internos');
   }
 
   // VERSION no se publica: es un archivo interno sin content-type propio
