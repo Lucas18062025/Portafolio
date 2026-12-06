@@ -68,4 +68,4 @@ T1 `google*.html` existe / T2 `binding ASSETS` / T3 `worker.js` en `.assetsignor
 
 ## Ritual cierre (nota + pendientes en disco, DURANTE la sesión)
 - Pegar T1–T5 + T8 (`@graph` en prod) + cero `scriptThrewException` a los 5 min.
-- Nota de sesión en disco + `tasklist` sin `opencode` residual. Excepción: `bun serve --http --port 3131` (gbrain compartido) DEBE quedar vivo; si no está, levantarlo con `gbrain serve --http --port 3131`.
+- Nota de sesión en disco + `tasklist` sin `opencode` residual. **gbrain**: solo vía MCP stdio del harness (hijo de `opencode-cli`, muere con la sesión) — nunca dejar un `gbrain serve --http --port 3131` huérfano en background: no es hijo de la sesión, sobrevive al cierre de OpenCode y gasta host (medido 06/12: wrapper muerto, `bun` + `gbrain.exe --http` reparentados, puerto ocupado en modo status-only). Verificar con `Get-CimInstance Win32_Process` (padre + comando): si hay un `--http` cuyo padre ya no existe, detenerlo (`taskkill /PID <pid-del-gbrain.exe> /T /F`); los `serve --surface full` con padre `opencode-cli` vivo son de sesiones en uso, no tocarlos.
