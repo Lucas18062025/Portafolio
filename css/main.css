@@ -920,7 +920,35 @@
             box-shadow: 0 0 25px rgba(230, 237, 243, 0.25);
         }
 
-        /* Ancho parejo solo en Conectar — fila simétrica con 5 botones */
+        /* TiendaNube: el simbolo oficial va en blanco (el navy de marca no se lee
+           sobre #020408); el acento del sitio queda en el borde/glow del hover.
+           Gap y padding laterales menores para que el texto de 10 letras entre
+           en el ancho parejo de 158 px sin ensanchar la fila. */
+        .btn-tiendanube {
+            border-color: var(--border);
+            color: #ffffff;
+            gap: 8px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .btn-tiendanube .tiendanube-icon {
+            width: 18px;
+            height: auto;
+            flex: none;
+            color: #ffffff;
+        }
+
+        .btn-tiendanube::before {
+            background: #0066FF;
+        }
+
+        .btn-tiendanube:hover {
+            border-color: #00D4FF;
+            box-shadow: 0 0 25px rgba(0, 102, 255, .45);
+        }
+
+        /* Ancho parejo solo en Conectar — fila simétrica con 6 botones */
         #contacto .contact-area .btn {
             min-width: 158px;
             justify-content: center;
@@ -946,6 +974,17 @@
 
         #contacto .contact-area {
             margin-top: 0;
+        }
+
+        /* Tablet: sin este cap la fila de 6 parejos cae en 5+1 (TiendaNube
+           huérfana centrada); con 660 px entra de a 3 y queda 3+3 simétrico.
+           El corte a 1080 px es donde los 6 dejan de entrar en una fila. */
+        @media (min-width: 641px) and (max-width: 1080px) {
+            #contacto .contact-area {
+                max-width: 660px;
+                margin-left: auto;
+                margin-right: auto;
+            }
         }
 
         .media-kit {
