@@ -403,6 +403,7 @@
     background: var(--ai-titanium-soft);
     color: var(--ai-ink);
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.18s ease,
