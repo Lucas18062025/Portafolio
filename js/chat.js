@@ -189,7 +189,7 @@
             });
         }
 
-        scrollToBottom();
+        messagesBox.scrollTop = 0;
         input.focus();
     }
 
@@ -292,4 +292,6 @@
     });
 
     updateInputControls();
+    openChat();
+    messagesBox.scrollTop = 0;
 })();
