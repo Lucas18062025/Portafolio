@@ -292,4 +292,5 @@
     });
 
     updateInputControls();
+    openChat();
 })();
