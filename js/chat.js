@@ -292,6 +292,5 @@
     });
 
     updateInputControls();
-    openChat();
     messagesBox.scrollTop = 0;
 })();
